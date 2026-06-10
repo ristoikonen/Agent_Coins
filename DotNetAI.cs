@@ -1,5 +1,4 @@
-﻿using Agent_Ollama.Agents;
-using Agent_Ollama.Helpers;
+﻿using Agent_Ollama.Helpers;
 using Agent_Ollama.Loggers;
 using Agent_Ollama.Models;
 using Azure.AI.OpenAI;
@@ -548,33 +547,6 @@ public sealed class DotNetAI
         }
     }
 
-
-    public async Task TrafficAgent(string city)
-    {
-        TrafficAgentHtmlLogger trafficHtmlLogger = new TrafficAgentHtmlLogger("TrafficAgent", @"c:\tmp");
-        try
-        {
-            trafficHtmlLogger.LogAgent("TrafficAgent", city,"",0);
-
-            var start =  DateTime.Now;
-            long startTime = Stopwatch.GetTimestamp();
-
-            TrafficAgent traffic = new TrafficAgent(ModelName, ModelEndpoint, trafficHtmlLogger);
-
-            var roads = await traffic!.RushHour(city) ?? new List<Road>();
-            var around = await traffic.RoundRushHour(city) ?? new List<Road>();
-
-            //TimeSpan elapsed = Stopwatch.GetElapsedTime(startTime);
-            //LogExtensions.LogResponseElapsedTime(_logger, "Traffic report time:", Stopwatch.GetElapsedTime(startTime));
-
-            trafficHtmlLogger.LogResponseElapsedTime("Traffic report elapsed time:", Stopwatch.GetElapsedTime(startTime).ToString());
-
-        }
-        catch (Exception ex)
-        {
-            trafficHtmlLogger.LogError(ex.Message);
-        }
-    }
 
     // "You are a helpful assistant getting latest Bitcoin price using AI Function GetBitcoinPrice."
     // "What is the price of Bitcoin?"

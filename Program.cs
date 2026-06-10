@@ -1,5 +1,4 @@
-﻿using A2A;
-using Agent_Ollama.Helpers;
+﻿using Agent_Ollama.Helpers;
 using Agent_Ollama.Loggers;
 using Agent_Ollama.Plugins;
 using Azure.Core.Pipeline;
@@ -173,11 +172,8 @@ public class Program
 
         // starts.ModelEndpoint, starts.ModelName
         DotNetAI dotnetai = new(starts.ModelEndpoint, starts.ModelName, logger, configurationManager);
-        AtoA a2a = new(starts.ModelEndpoint, starts.ModelName);
         AgentStructuredOutput agent_struct =  new(starts.ModelEndpoint, starts.ModelName);
 
-        
-        Embed embed = new(starts.ModelEndpoint, starts.ModelName);
 
         ////var cardResolver = new A2ACardResolver(starts.ModelEndpoint);
         //var agentCard = await cardResolver.GetAgentCardAsync();
@@ -185,10 +181,6 @@ public class Program
         switch (scenario)
         {
             case "Embed":
-                //InMemoryVectorStoreFixture inMemoryVectorStoreFixture = new InMemoryVectorStoreFixture();
-                //await inMemoryVectorStoreFixture.InitializeAsync();
-                await OldMain(Array.Empty<string>());
-                await embed.CreateAgent("", "");
                 break;
 
             case "Nested":
@@ -198,8 +190,6 @@ public class Program
                 break;
 
             case "AtoA":
-                await a2a.CreateAgent("What is the second largest city in France?",
-                    "What is the third largest city in italy?");
                 break;
 
             case "PDF AI Summariser":
@@ -228,7 +218,6 @@ public class Program
                 break;
 
             case "Traffic Agent":
-                await dotnetai.TrafficAgent("Sydney");
                 break;
 
             case "Conversation":
